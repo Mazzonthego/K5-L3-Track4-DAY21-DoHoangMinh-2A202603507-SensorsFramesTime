@@ -1,5 +1,9 @@
 # Báo cáo Lab Day 21: Cảm biến, hệ toạ độ và thời gian
 
+Họ và tên: Đỗ Hoàng Minh
+MSSV: 2A202603507
+
+
 ## 1. Dự đoán
 
 Điền mục này **trước** khi viết mã, và không sửa lại sau đó. Bạn sẽ đối chiếu dự đoán với kết quả ở mục 6.
