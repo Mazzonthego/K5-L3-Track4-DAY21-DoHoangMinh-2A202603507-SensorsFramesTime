@@ -16,6 +16,7 @@ Kết quả tự kiểm chứng:
 
 Giải thích: 
 θ và d được kiểm bằng chính công thức hình học của lab (Δu ≈ f·tanθ + f·d/Z) áp ngược lại vào số fit; 
+
 τ được kiểm bằng hai đường độc lập (độ dịch ở S1 so với công thức v·τ, và hai ước lượng tau_S1/tau_S2 từ hai đoạn chạy khác vận tốc) — cả hai đều chỉ về cùng một giá trị, nên tin được kết quả.
 
 ## Việc tốn nhiều thời gian nhất
