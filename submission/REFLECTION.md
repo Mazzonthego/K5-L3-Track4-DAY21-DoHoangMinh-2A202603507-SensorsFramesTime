@@ -14,7 +14,9 @@ Kết quả tự kiểm chứng:
 | τ (kiểm 1: qua độ dịch) | dx_S1 ≈ v_S1·τ = 1,4993 × 0,0615 = 0,092 m | dx_S1 = 0,093 m | Đạt |
 | τ (kiểm 2: hai đoạn độc lập) | tau_S1_ms ≈ tau_S2_ms nếu τ đúng | 61,96 vs 63,33 ms (chênh 1,4 ms) | Đạt |
 
-Giải thích: θ và d được kiểm bằng chính công thức hình học của lab (Δu ≈ f·tanθ + f·d/Z) áp ngược lại vào số fit; τ được kiểm bằng hai đường độc lập (độ dịch ở S1 so với công thức v·τ, và hai ước lượng tau_S1/tau_S2 từ hai đoạn chạy khác vận tốc) — cả hai đều chỉ về cùng một giá trị, nên tin được kết quả.
+Giải thích: 
+θ và d được kiểm bằng chính công thức hình học của lab (Δu ≈ f·tanθ + f·d/Z) áp ngược lại vào số fit; 
+τ được kiểm bằng hai đường độc lập (độ dịch ở S1 so với công thức v·τ, và hai ước lượng tau_S1/tau_S2 từ hai đoạn chạy khác vận tốc) — cả hai đều chỉ về cùng một giá trị, nên tin được kết quả.
 
 ## Việc tốn nhiều thời gian nhất
 
