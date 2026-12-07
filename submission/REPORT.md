@@ -48,7 +48,7 @@ Hình dẫn chứng: `results/fig_cp4_du_vs_Z.png`, `results/fig_cp5_cost.png`.
 
 | Lỗi | Triệu chứng (thông báo của test trước khi sửa) | Nguyên nhân | Cách sửa |
 |---|---|---|---|
-| B1 `camera.normalize` | _(điền)_ | _(điền)_ | _(điền)_ |
+| B1 `camera.normalize` | `test_normalize_b1` fail: "normalize sai với ảnh 1280×720: kiểm lại cx, cy lấy từ đâu trong K (lỗi cài sẵn B1)"; normalize([[720; 400]]) ra (0,45; −0,3) thay vì (0,1; 0,05) | Lấy nhầm cx = K[1,2] và cy = K[0,2] — đảo chéo hàng/cột của K | Lấy đúng theo hàng: cx = K[0,2], fx = K[0,0] cho trục u; cy = K[1,2], fy = K[1,1] cho trục v |
 | B2 `frames.chain` | _(điền)_ | _(điền)_ | _(điền)_ |
 | B3 `frames.R_B_from_C` | _(điền)_ | _(điền)_ | _(điền)_ |
 | B4 `timing.camera_time` | _(điền)_ | _(điền)_ | _(điền)_ |
