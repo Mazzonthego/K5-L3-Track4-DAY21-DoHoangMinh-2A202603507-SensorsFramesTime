@@ -10,16 +10,15 @@ Kết quả tự kiểm chứng:
 
 | Thông số | Kỳ vọng từ hình học/cơ chế | Số đo được trên log | Kết luận |
 |---|---|---|---|
-| θ, d (lệch lắp đặt) | a_px ≈ f·tanθ; b_px_m ≈ f·d | check `classify_offset` trên 5 cọc S0: a = 9,34 px ↔ 800·tan(0,67°); b = 52,17 ≈ 800·0,059 (chưa trừ khoảng cách 0,3 m giữa hai cảm biến) → d = 5,9 cm sau refine | Khớp |
-| τ (kiểm 1: qua độ dịch) | dx_S1 ≈ v_S1·τ = 1,4993 × 0,0615 = 0,092 m | dx_S1 = 0,093 m | Khớp |
-| τ (kiểm 2: hai đoạn độc lập) | tau_S1_ms ≈ tau_S2_ms nếu τ đúng | 61,96 vs 63,33 ms (chênh 1,4 ms) | Khớp |
-| Test máy | — | 34/34 test CP1–CP5 pass; `python run.py check CP0`–`CP5` ĐẠT | Đạt |
+| θ, d (lệch lắp đặt) | a_px ≈ f·tanθ; b_px_m ≈ f·d | check `classify_offset` trên 5 cọc S0: a = 9,34 px ↔ 800·tan(0,67°); b = 52,17 ≈ 800·0,059 (chưa trừ khoảng cách 0,3 m giữa hai cảm biến) → d = 5,9 cm sau refine | Đạt |
+| τ (kiểm 1: qua độ dịch) | dx_S1 ≈ v_S1·τ = 1,4993 × 0,0615 = 0,092 m | dx_S1 = 0,093 m | Đạt |
+| τ (kiểm 2: hai đoạn độc lập) | tau_S1_ms ≈ tau_S2_ms nếu τ đúng | 61,96 vs 63,33 ms (chênh 1,4 ms) | Đạt |
 
 Giải thích: θ và d được kiểm bằng chính công thức hình học của lab (Δu ≈ f·tanθ + f·d/Z) áp ngược lại vào số fit; τ được kiểm bằng hai đường độc lập (độ dịch ở S1 so với công thức v·τ, và hai ước lượng tau_S1/tau_S2 từ hai đoạn chạy khác vận tốc) — cả hai đều chỉ về cùng một giá trị, nên tin được kết quả.
 
 ## Việc tốn nhiều thời gian nhất
 
-Hiểu và làm đúng chuỗi biến đổi theo thời gian của CP5: mỗi điểm LiDAR đo lúc `t_point = scan_stamp − τ + t_rel`, phải nội suy pose tại đúng thời điểm đó rồi đưa về {B} lúc camera chụp; cùng chạy lại `python run.py all` nhiều lần để sinh `results/` và đối chiếu từng số với báo cáo.
+Hiểu và làm đúng chuỗi biến đổi theo thời gian của CP5: mỗi điểm LiDAR đo lúc `t_point = scan_stamp − τ + t_rel`, pose tại đúng thời điểm đó rồi đưa về {B} lúc camera chụp; cùng chạy lại `python run.py all` nhiều lần để sinh `results/` và đối chiếu từng số với báo cáo.
 
 ## Một điều bạn sẽ kiểm tra ngay khi làm với robot thật
 
