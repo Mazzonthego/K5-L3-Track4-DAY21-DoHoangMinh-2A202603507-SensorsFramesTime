@@ -32,7 +32,7 @@ Vì sao sai số vị trí của IMU tăng theo t²: IMU đo gia tốc có bias 
 
 | Triệu chứng | Nguyên nhân | Phép thử để phân biệt | Số đo trên log của bạn | Cách sửa | Sửa ở đâu |
 |---|---|---|---|---|---|
-| Đứng yên: lệch _(điền)_ px | _(điền)_ | _(điền)_ | θ = _(điền)_°, d = _(điền)_ cm; RMS tái chiếu trước/sau khi sửa: _(điền)_ px | _(điền)_ | _(điền)_ |
+| Đứng yên: lệch 13,80 px | Sai số lắp đặt của LiDAR so với giá trị khai báo trong calib: góc lệch xoay θ quanh trục đứng và độ dời ngang d theo +y của {B} (ᴮT_L khai báo là I và t = (0; 0; 0,9)) | Fit du = a + b/Z theo các cọc ở S0: du gần không đổi theo khoảng cách → lệch xoay (a = f·tanθ); du tỉ lệ 1/Z → lệch tịnh tiến (b = f·d). Dẫn `fig_cp4_du_vs_Z.png` | θ = 0,67°, d = 5,9 cm; RMS tái chiếu trước/sau khi sửa: 13,797 / 0,075 px | ᴮT_L_mới = make_T(rot_z(θ) @ R_cũ, t_cũ + (0, d, 0)) — quét lưới (θ, d) cực tiểu RMS pixel trên S0 | Sửa ᴮT_L trong calib (kết quả lưu `results/calib_corrected.json`); giữ nguyên ᴮT_C theo quy ước lab |
 | Khi chạy: lệch _(điền)_ m | _(điền)_ | _(điền)_ | τ = _(điền)_ ms; độ dịch ở S1/S2 = _(điền)_ | _(điền)_ | _(điền)_ |
 
 Hình dẫn chứng: `results/fig_cp4_du_vs_Z.png`, `results/fig_cp5_cost.png`.

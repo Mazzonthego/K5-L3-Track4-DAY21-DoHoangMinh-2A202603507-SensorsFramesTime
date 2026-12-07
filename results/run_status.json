@@ -4,13 +4,13 @@
     "CP1": "ok",
     "CP2": "ok",
     "CP3": "ok",
-    "CP4": "todo: TODO CP4: pole_residuals",
+    "CP4": "ok",
     "CP5": "todo: TODO CP5: estimate_tau"
   },
   "starter_sha256": {
     "__init__.py": "8754b090e21a8198e5b31cacd53bcee3a65a0ff2e2ef552c547654eac282e226",
     "camera.py": "36f15aa4234890b237ede21b4357c736de5b3d138e9cad1d447cc9b8080052a1",
-    "extrinsics.py": "62ca8d6890d185dc47d863d8fe139f83cdcf7f89dcc750fc7d6c34bce0f7d3c5",
+    "extrinsics.py": "2e7d5f3914af5c2042d33c7cc2603e08f96452a0a5be76461001da7571c9bf2b",
     "frames.py": "cab3d30beced915bf4afc5d4b406aa3b20ced48f453f92bfd39db21990ff5d5f",
     "sensors.py": "23b68fdddfb901ca41ac40f24f28f6fd9c4cba417ba168d5472736c80d37e186",
     "timing.py": "2ab59db73c63f9287e415c8ad3252bb7dd597e8d7d5acdd20f28a40b8829b0cf"
