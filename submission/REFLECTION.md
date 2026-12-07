@@ -4,9 +4,7 @@
 
 | Công cụ | Dùng cho việc gì | Chỗ AI gợi ý sai và cách bạn phát hiện |
 |---|---|---|
-| Trợ lý AI (agent code, mô hình DeepSeek/GLM qua DeepSeek Harness) | Gợi ý khung code và cách tìm 4 lỗi cài sẵn B1–B4; giải thích khái niệm (quy ước `T_a_b`, chuỗi {L}→{B}→{W}→{B}→{C} của slide 49, deskew); hướng dẫn chạy `run.py check/all` và lấy số từ `results/*.json` vào báo cáo | (1) Đường `curves["total"]` của `estimate_tau`: AI để tổng thô Σ rms²·n (đơn vị px²·mẫu), trong khi docstring yêu cầu rms tính bằng px → đọc lại docstring trong `starter/timing.py`, sửa thành RMS hợp nhất sqrt(Σ rms²·n / Σ n).
-
-(2) AI đoán tuổi p95 của mẫu GNSS khi có ảnh cỡ vài chục ms, nhưng `results/cp1_sensors.json` cho 2018,8 ms → kiểm lại: p95 tính tại các thời điểm camera (`t_meas`) rơi vào/gần khoảng mất GNSS 12–15 s, lúc đó mẫu GNSS mới nhất đã cũ ~2 s. |
+| Trợ lý AI (agent code, mô hình DeepSeek/GLM qua DeepSeek Harness) | Gợi ý khung code và cách tìm 4 lỗi cài sẵn B1–B4; giải thích khái niệm (quy ước `T_a_b`, chuỗi {L}→{B}→{W}→{B}→{C} của slide 49, deskew); hướng dẫn chạy `run.py check/all` và lấy số từ `results/*.json` vào báo cáo | (1) Đường `curves["total"]` của `estimate_tau`: AI để tổng thô Σ rms²·n (đơn vị px²·mẫu), trong khi docstring yêu cầu rms tính bằng px → đọc lại docstring trong `starter/timing.py`, sửa thành RMS hợp nhất sqrt(Σ rms²·n / Σ n). (2) AI đoán tuổi p95 của mẫu GNSS khi có ảnh cỡ vài chục ms, nhưng `results/cp1_sensors.json` cho 2018,8 ms → kiểm lại: p95 tính tại các thời điểm camera (`t_meas`) rơi vào/gần khoảng mất GNSS 12–15 s, lúc đó mẫu GNSS mới nhất đã cũ ~2 s. |
 
 Kết quả tự kiểm chứng:
 
