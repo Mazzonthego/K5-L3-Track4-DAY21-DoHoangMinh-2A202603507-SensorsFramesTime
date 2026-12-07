@@ -20,7 +20,20 @@ def stream_stats(t) -> dict:
     Trường hợp biên: có ít hơn 2 mẫu thì ném ValueError.
     Ví dụ: t = [0, 0.1, 0.2, 0.5, 0.6] → rate_hz = 10, gaps = [[0.2, 0.3]].
     """
-    raise NotImplementedError("TODO CP1: stream_stats")
+    t = np.asarray(t, float)
+    if t.size < 2:
+        raise ValueError("stream_stats cần ít nhất 2 mẫu")
+    dt = np.diff(t)
+    period = float(np.median(dt))          # trung vị bền với vài mẫu lệch
+    gap_mask = dt > 1.5 * period           # mất mẫu ở chỗ dt vượt 1,5 lần chu kỳ
+    gaps = [[float(t[i]), float(dt[i])] for i in np.flatnonzero(gap_mask)]
+    return {
+        "n": int(t.size),
+        "rate_hz": 1.0 / period,
+        "period_ms_median": period * 1000.0,
+        "jitter_ms_p95": float(np.percentile(np.abs(dt - period), 95)) * 1000.0,
+        "gaps": gaps,
+    }
 
 
 def sample_age(t_stream, t_query) -> np.ndarray:
@@ -29,7 +42,13 @@ def sample_age(t_stream, t_query) -> np.ndarray:
     Trả NaN nếu trước t_query chưa có mẫu nào. Mẫu có timestamp đúng bằng t_query có độ cũ 0.
     Ví dụ: t_stream = [0, 0.1, 0.2], t_query = [-0.05, 0.1, 0.27] → [nan, 0, 0.07].
     """
-    raise NotImplementedError("TODO CP1: sample_age")
+    t_stream = np.asarray(t_stream, float)
+    tq = np.atleast_1d(np.asarray(t_query, float))
+    idx = np.searchsorted(t_stream, tq, side="right") - 1   # mẫu mới nhất có t ≤ t_query
+    age = np.full(tq.shape, np.nan)
+    ok = idx >= 0
+    age[ok] = tq[ok] - t_stream[idx[ok]]
+    return age
 
 
 def integrate_gyro(t, w) -> np.ndarray:
@@ -37,7 +56,10 @@ def integrate_gyro(t, w) -> np.ndarray:
 
     Ví dụ: w = 0,01 rad/s không đổi trong 60 s → ψ cuối = 0,6 rad (slide 12).
     """
-    raise NotImplementedError("TODO CP1: integrate_gyro")
+    t = np.asarray(t, float)
+    w = np.asarray(w, float)
+    dpsi = 0.5 * (w[1:] + w[:-1]) * np.diff(t)   # quy tắc hình thang
+    return np.concatenate([[0.0], np.cumsum(dpsi)])
 
 
 def dead_reckon(t, a, v0: float = 0.0, p0: float = 0.0) -> np.ndarray:
@@ -45,7 +67,11 @@ def dead_reckon(t, a, v0: float = 0.0, p0: float = 0.0) -> np.ndarray:
 
     Ví dụ: a = 0,05 m/s² không đổi, v0 = 0, sau 30 s → p = 22,5 m (slide 13).
     """
-    raise NotImplementedError("TODO CP1: dead_reckon")
+    t = np.asarray(t, float)
+    a = np.asarray(a, float)
+    v = v0 + np.concatenate([[0.0], np.cumsum(0.5 * (a[1:] + a[:-1]) * np.diff(t))])
+    p = p0 + np.concatenate([[0.0], np.cumsum(0.5 * (v[1:] + v[:-1]) * np.diff(t))])
+    return p
 
 
 # ---------------------------------------------------------------- cho sẵn

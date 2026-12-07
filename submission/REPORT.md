@@ -19,14 +19,14 @@ Lấy số từ `results/cp1_sensors.json`:
 
 | Luồng | Tần số đo được (Hz) | Khoảng mất mẫu (thời điểm, độ dài) | Độ cũ p95 của mẫu khi có ảnh (ms) |
 |---|---|---|---|
-| camera | _(điền)_ | _(điền)_ | — |
-| LiDAR | _(điền)_ | _(điền)_ | _(điền)_ |
-| odom | _(điền)_ | _(điền)_ | _(điền)_ |
-| GNSS | _(điền)_ | _(điền)_ | _(điền)_ |
+| camera | 30,01 | 2 khoảng: bắt đầu t ≈ 4,374 s (dài 67,1 ms) và t ≈ 14,207 s (dài 66,7 ms) — tức 2 khung ảnh bị mất | — |
+| LiDAR | 10,00 | không có | 99,6 |
+| odom | 100,00 | không có | 9,8 |
+| GNSS | 10,00 | 1 khoảng: bắt đầu t ≈ 11,95 s, dài 3,10 s (robot đi dưới mái che) | 2018,8 |
 
-Sai số vị trí sau 30 s mất GNSS (m): IMU _(điền)_, encoder _(điền)_, giữ mẫu GNSS cuối _(điền)_.
+Sai số vị trí sau 30 s mất GNSS (m): IMU 27,28, encoder 0,59, giữ mẫu GNSS cuối 45,00.
 
-Vì sao sai số vị trí của IMU tăng theo t²: _(điền)_
+Vì sao sai số vị trí của IMU tăng theo t²: IMU đo gia tốc có bias b; vị trí là tích phân hai lần nên sai số dồn thành Δp = ½·b·t² — thời gian gấp đôi thì sai số gấp bốn. Số chứng minh trên log: sau 30 s mất GNSS, IMU sai 27,28 m; suy ra bias gia tốc b ≈ 2·27,28/30² ≈ 0,061 m/s², đúng cấp bias được cài vào IMU. So với encoder (sai số scale nên tăng tuyến tính theo quãng đường) chỉ sai 0,59 m — chênh 2 chữ số sau dấu phẩy nhưng gấp ~46 lần. Cùng bản chất ở gyroscope: bias 0,00504 rad/s tích phân một lần cho trôi yaw tuyến tính, ngoại suy 60 s là 17,3° (`results/fig_cp1_drift.png`).
 
 ## 3. Bảng chẩn đoán (CP4, CP5)
 
