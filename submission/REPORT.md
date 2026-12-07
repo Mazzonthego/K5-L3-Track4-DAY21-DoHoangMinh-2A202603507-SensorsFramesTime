@@ -49,8 +49,8 @@ Hình dẫn chứng: `results/fig_cp4_du_vs_Z.png`, `results/fig_cp5_cost.png`.
 | Lỗi | Triệu chứng (thông báo của test trước khi sửa) | Nguyên nhân | Cách sửa |
 |---|---|---|---|
 | B1 `camera.normalize` | `test_normalize_b1` fail: "normalize sai với ảnh 1280×720: kiểm lại cx, cy lấy từ đâu trong K (lỗi cài sẵn B1)"; normalize([[720; 400]]) ra (0,45; −0,3) thay vì (0,1; 0,05) | Lấy nhầm cx = K[1,2] và cy = K[0,2] — đảo chéo hàng/cột của K | Lấy đúng theo hàng: cx = K[0,2], fx = K[0,0] cho trục u; cy = K[1,2], fy = K[1,1] cho trục v |
-| B2 `frames.chain` | _(điền)_ | _(điền)_ | _(điền)_ |
-| B3 `frames.R_B_from_C` | _(điền)_ | _(điền)_ | _(điền)_ |
+| B2 `frames.chain` | `test_chain_order_b2` fail: "chain(A, B) phải bằng A @ B: phép bên phải (B) được áp dụng trước (lỗi cài sẵn B2)" | Nhân ngược thứ tự: `out = T @ out` tích lũy từ trái, nên chain(A, B) ra B @ A thay vì A @ B | Đổi thành `out = out @ T` — phép truyền sau nhân vào bên phải, đúng "bên phải áp dụng trước" |
+| B3 `frames.R_B_from_C` | `test_R_B_from_C_slide29_b3` fail: "(1; 0,5; 10) trong {C} = (10; −1; −0,5) trong {B}: kiểm lại bảng đổi trục (lỗi cài sẵn B3)" | Hàng 2 của ma trận là (+1, 0, 0) nghĩa là y_B = +x_C, thiếu dấu trừ của quy tắc y_B = −x_C | Sửa hàng 2 thành (−1, 0, 0); mỗi hàng là một trục của {B} viết trong {C}: x_B = z_C, y_B = −x_C, z_B = −y_C |
 | B4 `timing.camera_time` | _(điền)_ | _(điền)_ | _(điền)_ |
 
 ## 6. Đối chiếu dự đoán
